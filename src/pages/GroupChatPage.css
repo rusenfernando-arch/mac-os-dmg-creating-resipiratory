@@ -1,0 +1,7 @@
+.msg-sender {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 2px;
+  display: block;
+}

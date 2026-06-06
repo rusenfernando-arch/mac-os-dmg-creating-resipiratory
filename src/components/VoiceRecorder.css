@@ -1,0 +1,206 @@
+.voice-record-btn {
+  background: linear-gradient(135deg, #A855F7, #EC4899);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.voice-record-btn:hover:not(:disabled) {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.4);
+}
+
+.voice-record-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Recording State */
+.voice-recorder-active {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  flex: 1;
+}
+
+.recording-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.recording-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #EF4444;
+  animation: pulse-record 1s infinite;
+}
+
+@keyframes pulse-record {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.recording-text {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.recording-time {
+  font-weight: 700;
+  color: #EF4444;
+  font-size: 14px;
+  min-width: 40px;
+  text-align: right;
+}
+
+.recording-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.cancel-btn,
+.stop-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background: #FEE2E2;
+  border-color: #DC2626;
+}
+
+.stop-btn:hover {
+  background: #FEE2E2;
+  border-color: #DC2626;
+}
+
+/* Preview State */
+.voice-recorder-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  flex: 1;
+}
+
+.preview-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.play-btn {
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+.play-btn.playing {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(37, 211, 102, 0);
+  }
+}
+
+.preview-duration {
+  font-weight: 700;
+  color: var(--text);
+  font-size: 14px;
+  min-width: 40px;
+}
+
+.preview-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.send-btn {
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.send-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+}
+
+/* Dark mode */
+[data-theme="dark"] .voice-recorder-active,
+[data-theme="dark"] .voice-recorder-preview {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.15));
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .cancel-btn,
+[data-theme="dark"] .stop-btn {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .cancel-btn:hover,
+[data-theme="dark"] .stop-btn:hover {
+  background: rgba(220, 38, 38, 0.2);
+}

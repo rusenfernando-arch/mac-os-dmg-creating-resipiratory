@@ -1,0 +1,98 @@
+{
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devPath": "http://localhost:1420",
+    "distDir": "../dist"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": false,
+      "shell": { "all": false, "open": true },
+      "fs": {
+        "all": false,
+        "readFile": true,
+        "writeFile": true,
+        "readDir": true,
+        "createDir": true,
+        "scope": ["$DOWNLOAD/*", "$DOCUMENT/Connectly/*", "$TEMP/*"]
+      },
+      "path": { "all": true },
+      "dialog": { "all": true, "open": true, "save": true },
+      "notification": { "all": true },
+      "protocol": { "all": false, "asset": true },
+      "window": {
+        "all": false,
+        "close": true,
+        "hide": true,
+        "show": true,
+        "minimize": true,
+        "maximize": true,
+        "unmaximize": true,
+        "setFocus": true,
+        "setFullscreen": true,
+        "startDragging": true
+      }
+    },
+    "bundle": {
+      "active": true,
+      "targets": ["dmg", "app"],
+      "identifier": "com.connectly.app",
+      "icon": [
+        "icons/32x32.png",
+        "icons/128x128.png",
+        "icons/128x128@2x.png",
+        "icons/icon.icns",
+        "icons/icon.ico"
+      ],
+      "shortDescription": "Peer-to-peer chat, voice & video calling",
+      "longDescription": "Connectly is a private peer-to-peer desktop chat app — no account required.",
+      "category": "public.app-category.social-networking",
+      "copyright": "Copyright © 2026 Connectly",
+      "macOS": {
+        "minimumSystemVersion": "10.13",
+        "entitlements": "entitlements.mac.plist",
+        "exceptionDomains": {
+          "connectly-server-production.up.railway.app": {
+            "NSExceptionAllowsInsecureHTTPLoads": false,
+            "NSIncludesSubdomains": false
+          },
+          "0.peerjs.com": {
+            "NSExceptionAllowsInsecureHTTPLoads": false,
+            "NSIncludesSubdomains": true
+          },
+          "stun.l.google.com": {
+            "NSExceptionAllowsInsecureHTTPLoads": false,
+            "NSIncludesSubdomains": true
+          }
+        },
+        "signingIdentity": null
+      }
+    },
+    "security": {
+      "csp": "default-src 'self' 'unsafe-inline' 'unsafe-eval' https://connectly-server-production.up.railway.app wss://connectly-server-production.up.railway.app https://*.peerjs.com wss://*.peerjs.com https://stun.l.google.com; media-src 'self' mediastream: blob:; connect-src 'self' https://connectly-server-production.up.railway.app wss://connectly-server-production.up.railway.app https://*.peerjs.com wss://*.peerjs.com https://hcaptcha.com https://*.hcaptcha.com;"
+    },
+    "systemTray": {
+      "iconPath": "icons/128x128.png",
+      "iconAsTemplate": true,
+      "menuOnLeftClick": false
+    },
+    "windows": [
+      {
+        "fullscreen": false,
+        "resizable": true,
+        "title": "Connectly",
+        "width": 1000,
+        "height": 680,
+        "minWidth": 700,
+        "minHeight": 500,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "transparent": false,
+        "decorations": true,
+        "fileDropEnabled": true,
+        "center": true
+      }
+    ]
+  }
+}
